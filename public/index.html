@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CineVerse 3D</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script src="vendor/qrcode.js"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <button class="logo" id="homeBtn">CINE<b>VERSE</b> <span>3D</span></button>
+  <span class="demo">Demo project · shows, seats and tickets are simulated</span>
+  <button class="ghost" id="myBtn">My tickets</button>
+</header>
+
+<main>
+  <section id="home" class="page">
+    <div class="hero">
+      <div class="chev"></div>
+      <h1>The future of <em>ticketing</em></h1>
+      <p>Find cinemas near you, walk into the hall in 3D and see the view from your seat before you book.</p>
+      <div class="row">
+        <button class="primary" id="locateBtn">📍 Use my current location</button>
+        <form id="searchForm">
+          <input id="searchInput" placeholder="or type a city / area" autocomplete="off">
+          <button class="ghost">Search</button>
+        </form>
+      </div>
+      <button class="link" id="sampleBtn">Try with sample theatres</button>
+    </div>
+    <p id="status" role="status"></p>
+    <div id="theatreList" class="grid"></div>
+  </section>
+
+  <section id="shows" class="page" hidden>
+    <button class="link" data-go="home">← Theatres</button>
+    <h2 id="theatreTitle"></h2>
+    <p class="muted" id="theatreAddr"></p>
+    <div class="tabs">
+      <button data-day="0" class="on">Today</button>
+      <button data-day="1">Tomorrow</button>
+    </div>
+    <p id="showStatus" role="status"></p>
+    <div id="movieList"></div>
+  </section>
+
+  <section id="hall" class="page" hidden>
+    <div class="bar">
+      <button class="link" data-go="shows">← Shows</button>
+      <div><strong id="hallMovie"></strong><small id="hallInfo"></small></div>
+      <button class="ghost" id="trailerBtn" hidden>▶ Trailer</button>
+    </div>
+    <div id="stage">
+      <div id="three"></div>
+      <div id="map" hidden></div>
+      <div id="tip" hidden></div>
+      <div class="views">
+        <button id="vHall">Hall</button>
+        <button id="vSeat">My seat</button>
+        <button id="vPov">View from seat</button>
+        <button id="vScreen">Screen</button>
+        <button id="vMap">2D map</button>
+        <button id="vBest">★ Best seats</button>
+      </div>
+      <div class="legend">
+        <span><i style="background:#8a2231"></i>Classic <b data-price="classic"></b></span>
+        <span><i style="background:#7a1c3c"></i>Prime <b data-price="prime"></b></span>
+        <span><i style="background:#66203f"></i>Recliner <b data-price="recliner"></b></span>
+        <span><i style="background:#ffa51f"></i>Selected</span>
+        <span><i style="background:#2b2830;border:1px solid #666"></i>Sold</span>
+      </div>
+    </div>
+    <div class="hud">
+      <div><strong id="selText">Click a seat to select it</strong><small id="selSub">Drag to rotate · scroll or pinch to zoom</small></div>
+      <button class="primary" id="payBtn" disabled>Book tickets</button>
+    </div>
+  </section>
+</main>
+
+<dialog id="checkout">
+  <form id="payForm">
+    <h3>Checkout</h3>
+    <p class="muted" id="coSummary"></p>
+    <table id="coPrice"></table>
+    <label>Name<input name="name" required minlength="2" maxlength="60" autocomplete="name"></label>
+    <label>Email or phone<input name="contact" required maxlength="80" autocomplete="email"></label>
+    <p class="muted" id="coNote"></p>
+    <p class="err" id="coError"></p>
+    <p class="muted">Seats held for <b id="coTimer">5:00</b></p>
+    <div class="row end">
+      <button type="button" class="ghost" id="coCancel">Cancel</button>
+      <button class="primary" id="coPay">Pay</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="ticketDlg"><div id="ticketBody"></div></dialog>
+<dialog id="trailerDlg">
+  <div id="trailerBody"></div>
+  <button class="ghost" id="trailerClose">Close</button>
+</dialog>
+</body>
+</html>
